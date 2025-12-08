@@ -17,7 +17,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ explanation: completion.choices[0].message.content });
-  } catch (error) {
-    return NextResponse.json({ explanation: "AI service error." });
+  } } catch (error: any) {
+  return NextResponse.json({ explanation: `OpenAI Error: ${error.message}` });
   }
+
 }
